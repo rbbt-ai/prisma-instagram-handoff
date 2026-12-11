@@ -8,7 +8,7 @@ Leia [o handoff completo](handoff.html) (HTML; baixe e abra no navegador).
 
 1. Clone este repositório e leia `handoff.html`.
 2. Registre SO/arquitetura, versão do Ravi/Bun/Python, usuário do serviço, diretório de estado e backend de credenciais suportado.
-3. Informe ao operador esses dados para preparar o pacote compatível de app + broker + registry. **Este repositório contém documentação; não contém ainda o pacote executável nem um instalador.** Copiar apenas o app não basta e o bundle inteiro do Mac não deve substituir o runtime da VPS.
+3. Informe ao operador esses dados para preparar o pacote compatível de app + broker + registry. **O código está em `app/` e `runtime-extension/`; siga [INSTALL.md](INSTALL.md). Não há instalador universal.** Copiar apenas o app não basta e o bundle inteiro do Mac não deve substituir o runtime da VPS.
 4. Prepare e valide a integração sem envios. Credencial, backup SQLite e recibos operacionais são transferidos por canal privado, nunca neste repositório.
 5. Combine o corte com o operador: origem parada, estado conciliado, backup consistente, restauração validada e apenas um executor ativo.
 
@@ -20,10 +20,14 @@ A janela original termina em 11/12/2026 às 23h29 BRT; instalação e migração
 
 ## Conteúdo público e privado
 
-Aqui: documentação e instruções de integração.
+Aqui: código do app 0.3.1, extensão nativa do broker e documentação de integração.
 Fora do Git: tokens, banco/ledger, mensagens/comentários, logs, recibos de clientes, configurações locais e credenciais.
 Não execute comandos de publicação, processamento ou recuperação por simplesmente ler o documento. As etapas mutantes exigem os limites e a autorização operacional descritos nele.
 
 ## Integridade
 
 `SHA256SUMS` registra os hashes da documentação entregue. A instalação na VPS e sua compatibilidade ainda não foram validadas.
+
+## Código-fonte
+
+[App](app/) · [Broker e comandos nativos](runtime-extension/src/) · [Instalação e dependências](INSTALL.md)
