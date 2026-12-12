@@ -1,0 +1,226 @@
+{
+  "schema": "ravi.app/v1",
+  "id": "instagram-rbbt",
+  "name": "Instagram · Rbbt",
+  "version": "0.1.0",
+  "description": "Sete leituras limitadas do Instagram @rbbtlab; candidato sem ativação ou validação real.",
+  "interfaces": {
+    "cli": {
+      "command": "bun ./cli.ts",
+      "json": true,
+      "health": "bun ./cli.ts health --json"
+    }
+  },
+  "context": {
+    "allow": [
+      "read:context:whoami",
+      "read:context:check",
+      "read:credentials.connections:show",
+      "read:instagram.rbbt:read",
+      "use:credential:instagram:rbbt",
+      "execute:instagram:read"
+    ]
+  },
+  "operations": {
+    "instagram-rbbt.help": {
+      "interface": "builtin",
+      "handler": "apps.help",
+      "mutating": false
+    },
+    "instagram-rbbt.show": {
+      "interface": "builtin",
+      "handler": "apps.manifest.show",
+      "mutating": false
+    },
+    "instagram-rbbt.check": {
+      "interface": "builtin",
+      "handler": "apps.manifest.check",
+      "mutating": false
+    },
+    "instagram-rbbt.health": {
+      "interface": "cli",
+      "command": "bun ./cli.ts health {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura health na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt health --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt health --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.profile": {
+      "interface": "cli",
+      "command": "bun ./cli.ts profile {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura profile na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt profile --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt profile --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.feed": {
+      "interface": "cli",
+      "command": "bun ./cli.ts feed {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura feed na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt feed --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt feed --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.post.last": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post last {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.last na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt post last --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt post last --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.post.comments": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post comments {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.comments na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt post comments 18438382033187041 --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt post comments 18438382033187041 --json"
+        ]
+      },
+      "safety": {
+        "risk": "medium",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.post.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post insights {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.insights na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt post insights 18438382033187041 --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt post insights 18438382033187041 --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-rbbt.overview": {
+      "interface": "cli",
+      "command": "bun ./cli.ts overview {args} --json",
+      "mutating": false,
+      "permission": "instagram-rbbt:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura overview na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-rbbt overview --json",
+        "summary": "Leitura de @rbbtlab com origem e limites.",
+        "examples": [
+          "ravi instagram-rbbt overview --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    }
+  },
+  "permissions": {
+    "required": [
+      "instagram-rbbt:read"
+    ],
+    "optional": [],
+    "mutating": []
+  },
+  "storage": {
+    "sqlite": [],
+    "files": []
+  },
+  "artifacts": [],
+  "events": {
+    "emits": [],
+    "consumes": []
+  },
+  "skills": [
+    "instagram-rbbt"
+  ],
+  "health": {
+    "checks": [
+      {
+        "type": "cli",
+        "command": "bun ./cli.ts health --json"
+      }
+    ]
+  },
+  "versioning": {
+    "compatibility": "semver",
+    "migrations": []
+  }
+}

@@ -1,0 +1,1 @@
+Native copy of reviewed seven-read core from rbbt-app. Imports use .js; content kept in parity after formatting. Fixed Rbbt identity; credential and context stay broker-owned. No production deployment or Meta validation implied.

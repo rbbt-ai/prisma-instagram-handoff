@@ -1,33 +1,33 @@
-# Instagram Prisma — handoff para Israel
+# Rbbt Social — código completo disponível e handoff
 
-Documento técnico para integrar o Instagram Prisma ao Ravi já existente na VPS.
+Este repositório foi ampliado em 12/12/2026 a pedido de Thiago para entregar **todo o código dos módulos Social existentes**, além da fonte das 79 tools MCP legadas. O nome do repositório foi preservado para manter os links já enviados.
 
-Leia [o handoff completo](handoff.html) (HTML; baixe e abra no navegador).
+**Código completo disponível não significa 79 tools nativas prontas.** Há 47 operações de domínio distribuídas entre quatro apps (incluem capacidades repetidas por conta), mais 12 utilitários. Das 79 tools legadas, 28 têm equivalente na fonte nativa, 4 têm cobertura limitada à campanha Prisma, 35 ainda não têm equivalente nativo, 11 dependem de viabilidade/contrato e 1 foi marcada para retirada. A cobertura restrita inclui uma função historicamente condicional; não significa liberação genérica.
 
-## Para o agente do destino
+## Conteúdo
 
-1. Clone este repositório e leia `handoff.html`.
-2. Registre SO/arquitetura, versão do Ravi/Bun/Python, usuário do serviço, diretório de estado e backend de credenciais suportado.
-3. Informe ao operador esses dados para preparar o pacote compatível de app + broker + registry. **O código está em `app/` e `runtime-extension/`; siga [INSTALL.md](INSTALL.md). Não há instalador universal.** Copiar apenas o app não basta e o bundle inteiro do Mac não deve substituir o runtime da VPS.
-4. Prepare e valide a integração sem envios. Credencial, backup SQLite e recibos operacionais são transferidos por canal privado, nunca neste repositório.
-5. Combine o corte com o operador: origem parada, estado conciliado, backup consistente, restauração validada e apenas um executor ativo.
+- `app/`: Prisma 0.3.1, snapshot preservado da release com textos fixos, 9 operações.
+- `apps/instagram-thiago-v2/`: Social orgânico 0.7.1, 25 operações, schemas, skills, testes e roteiros de aceitação.
+- `apps/instagram-rbbt/`: Instagram Rbbt 0.1.0, 7 operações e testes.
+- `apps/ads-xone/`: anúncios X-One 0.1.0, 6 operações de leitura e testes.
+- `runtime-extension/src/`: brokers e comandos nativos dos quatro apps. Depende dos serviços do Ravi de destino.
+- `development/prisma-variants/` e `development/prisma-variants-native/`: fonte local Prisma com variações de texto e respectivos testes; **não é a versão instalada nem substitui automaticamente `app/`**.
+- `legacy-reference/`: fonte das 79 tools e dependências locais genéricas para estudo/migração, sem configurações de clientes. Não é uma integração nativa validada.
+- [Operações nativas](docs/native-operations.json), [matriz das 79 tools](docs/tool-coverage.csv) e [inventário original](docs/legacy-inventory.csv).
+- [Guia completo de integração](docs/SOCIAL-INTEGRATION.md), [instalação Prisma](INSTALL.md) e [handoff operacional Prisma](handoff.html).
 
-## Estado conhecido
+## Comece aqui, agente da VPS
 
-App de origem: 0.3.1. Conta: @prisma.rbbt. O post existente não deve ser republicado.
-Em 11/12/2026 às 13h57 BRT o monitor parou no primeiro erro, com novas tentativas bloqueadas. Causa específica e efeitos dessa rodada ainda não foram conciliados.
-A janela original termina em 11/12/2026 às 23h29 BRT; instalação e migração não renovam essa autorização.
+1. Leia `docs/SOCIAL-INTEGRATION.md` e a matriz antes de instalar.
+2. Identifique versão/arquitetura do Ravi, Bun e backend de segredos do destino. O código nativo usa Keychain macOS na origem: essa fronteira exige adaptação ao cofre suportado na VPS.
+3. Preserve contas e limites dos contratos. Copiar uma função para Prisma não autoriza acessar Thiago/Rbbt/X-One nem torna o código genérico/multi-conta.
+4. Integre os brokers e comandos usando os serviços reais de contexto, permissões e auditoria do Ravi; não substitua o runtime pelo bundle do Mac.
+5. Valide com fixtures, depois combine ativação e aceitação real com o operador. Este repositório não homologa a VPS.
 
-## Conteúdo público e privado
+## Estado e dados privados
 
-Aqui: código do app 0.3.1, extensão nativa do broker e documentação de integração.
-Fora do Git: tokens, banco/ledger, mensagens/comentários, logs, recibos de clientes, configurações locais e credenciais.
-Não execute comandos de publicação, processamento ou recuperação por simplesmente ler o documento. As etapas mutantes exigem os limites e a autorização operacional descritos nele.
+Prisma tem publicação existente e ledger privado; não republicar. Em 11/12 às 13h57 BRT o monitor parou no primeiro erro e os efeitos dessa rodada ainda exigem conciliação. A janela original terminou em 11/12 às 23h29 BRT. Instalação não renova a autorização nem permite um segundo executor.
 
-## Integridade
+Tokens, configuração de clientes, banco/ledger, logs, recibos e mensagens reais ficam fora do Git. Monitor local e migração de estado são etapas operacionais separadas descritas no guia. As fontes experimentais e legadas não são ativadas por este pacote.
 
-`SHA256SUMS` registra os hashes da documentação entregue. A instalação na VPS e sua compatibilidade ainda não foram validadas.
-
-## Código-fonte
-
-[App](app/) · [Broker e comandos nativos](runtime-extension/src/) · [Instalação e dependências](INSTALL.md)
+`SHA256SUMS` cobre os arquivos distribuídos (exceto o próprio arquivo e `.gitignore`). A verificação offline está documentada em `docs/VALIDATION.md`.

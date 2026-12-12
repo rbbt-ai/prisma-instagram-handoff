@@ -1,0 +1,80 @@
+legacyTool,category,disposition,handoffState,proposedOperation,note
+get_instagram_account_info,Conta e inteligência,Adaptar,native_source,profile,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+test_connection,Conta e inteligência,Adaptar,native_source,health,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_media_list,Conta e inteligência,Adaptar,native_source,feed,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_media_details,Conta e inteligência,Adaptar,native_source,media.details,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_media_children,Conta e inteligência,Adaptar,native_source,media.children,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+search_media_by_hashtag,Conta e inteligência,Adaptar,native_source,media.search --mode hashtag,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+search_media_by_caption,Conta e inteligência,Adaptar,native_source,media.search --mode caption,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_recent_media,Conta e inteligência,Adaptar,native_source,media.recent,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_account_insights,Conta e inteligência,Adaptar,native_source,account.insights,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_media_insights,Conta e inteligência,Adaptar,native_source,post.insights,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_audience_insights,Conta e inteligência,Adaptar,native_source,audience.insights,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_top_posts,Conta e inteligência,Adaptar,native_source,analytics.top,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_hashtag_insights,Conta e inteligência,Adaptar,native_source,analytics.hashtags,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_stories,Conta e inteligência,Adaptar,native_source,stories.list,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_stories_insights,Conta e inteligência,Adaptar,native_source,stories.insights,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_media_comments,Comentários,Adaptar,native_source,post.comments,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+reply_to_comment,Comentários,Adaptar,campaign_only,comments.reply,campaign.run / campaign.recover-reply: somente campanha Prisma fixa. Não equivale à ferramenta genérica.
+delete_comment,Comentários,Adaptar,pending_native,comments.delete,Fonte legada incluída; não implementada como operação nativa equivalente.
+hide_comment,Comentários,Adaptar,pending_native,comments.hide,Fonte legada incluída; não implementada como operação nativa equivalente.
+unhide_comment,Comentários,Adaptar,pending_native,comments.unhide,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_recent_comments,Comentários,Adaptar,pending_native,comments.recent,Fonte legada incluída; não implementada como operação nativa equivalente.
+search_comments,Comentários,Adaptar,pending_native,comments.search,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_comment_moderations,Comentários,Descartar,retired,retirar; substituir por estado observado/ledger,Implementação legada a retirar/redesenhar.
+bulk_moderate_comments,Comentários,Adaptar,pending_native,comments.moderate-batch,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_comment_analytics,Comentários,Adaptar,pending_native,comments.analytics,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_ad_accounts,Anúncios e conversões,Adaptar,native_source,ads-xone account (somente conta fixa),Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_campaigns,Anúncios e conversões,Adaptar,native_source,ads-xone campaigns,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_ad_sets,Anúncios e conversões,Adaptar,native_source,ads-xone adsets,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_active_ad_sets_with_insights,Anúncios e conversões,Adaptar,pending_native,ads.sets-insights,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_ads,Anúncios e conversões,Adaptar,native_source,ads-xone ads,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_campaign_insights,Anúncios e conversões,Adaptar,native_source,ads-xone insights --level campaign,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_ad_insights,Anúncios e conversões,Adaptar,native_source,ads-xone insights --level ad,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+create_campaign,Anúncios e conversões,Adaptar,pending_native,ads.campaign-create,Fonte legada incluída; não implementada como operação nativa equivalente.
+update_campaign_status,Anúncios e conversões,Adaptar,pending_native,ads.campaign-status,Fonte legada incluída; não implementada como operação nativa equivalente.
+update_campaign_budget,Anúncios e conversões,Adaptar,pending_native,ads.campaign-budget,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_ad_account_insights,Anúncios e conversões,Adaptar,native_source,ads-xone insights --level account,Equivalente em ads-xone para conta fixa; candidato não ativado na origem.
+get_top_performing_ads,Anúncios e conversões,Adaptar,pending_native,ads.top,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_ad_delivery_insights,Anúncios e conversões,Bloquear,conditional,ads.delivery (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+get_pixels,Anúncios e conversões,Adaptar,pending_native,pixels.list,Fonte legada incluída; não implementada como operação nativa equivalente.
+create_pixel,Anúncios e conversões,Adaptar,pending_native,pixels.create,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_pixel_events,Anúncios e conversões,Bloquear,conditional,pixels.events (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+get_pixel_stats,Anúncios e conversões,Adaptar,pending_native,pixels.stats,Fonte legada incluída; não implementada como operação nativa equivalente.
+create_custom_audience_from_pixel,Anúncios e conversões,Bloquear,conditional,ads.audience-create (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+get_pixel_domains,Anúncios e conversões,Bloquear,conditional,pixels.domains (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+get_conversion_analytics,Anúncios e conversões,Bloquear,conditional,ads.conversions (redesenhar),Depende de contrato/ativo/elegibilidade; não homologada.
+validate_pixel_setup,Anúncios e conversões,Bloquear,conditional,pixels.check (redesenhar),Depende de contrato/ativo/elegibilidade; não homologada.
+get_pixel_conversions_summary,Anúncios e conversões,Bloquear,conditional,ads.conversions-summary (redesenhar),Depende de contrato/ativo/elegibilidade; não homologada.
+get_pixel_audience_insights,Anúncios e conversões,Bloquear,conditional,pixels.audience (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+upload_media,Publicação,Adaptar,campaign_only,publishing.prepare-image,campaign.publish: somente imagem aprovada da campanha Prisma. Não equivale à ferramenta genérica.
+upload_video,Publicação,Adaptar,pending_native,publishing.prepare-video,Fonte legada incluída; não implementada como operação nativa equivalente.
+create_carousel,Publicação,Adaptar,pending_native,publishing.prepare-carousel,Fonte legada incluída; não implementada como operação nativa equivalente.
+publish_media,Publicação,Adaptar,campaign_only,publishing.publish,campaign.publish: somente campanha Prisma fixa. Não equivale à ferramenta genérica.
+schedule_post,Publicação,Adaptar,pending_native,publishing.schedule,Fonte legada incluída; não implementada como operação nativa equivalente.
+create_story,Publicação,Adaptar,pending_native,publishing.prepare-story,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_oembed,Publicação,Bloquear,conditional,media.oembed (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+delete_media,Publicação,Bloquear,conditional,media.delete (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+update_media_caption,Publicação,Bloquear,conditional,media.caption-update (condicional),Depende de contrato/ativo/elegibilidade; não homologada.
+get_content_publishing_limit,Publicação,Adaptar,pending_native,publishing.limits,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_publishing_insights,Publicação,Adaptar,pending_native,publishing.activity,Fonte legada incluída; não implementada como operação nativa equivalente.
+create_reels,Publicação,Adaptar,pending_native,publishing.prepare-reel,Fonte legada incluída; não implementada como operação nativa equivalente.
+analyze_recent_posts_with_insights,Conta e inteligência,Adaptar,native_source,analytics.recent,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_follower_insights,Conta e inteligência,Adaptar,native_source,audience.followers,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_engagement_insights,Conta e inteligência,Adaptar,native_source,analytics.engagement,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_comprehensive_user_insights,Conta e inteligência,Adaptar,native_source,analytics.overview,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+get_post_insights_by_type,Conta e inteligência,Adaptar,native_source,analytics.formats,Equivalente na fonte orgânica; limites do app aplicam. Não homologado na VPS.
+test_follows_unfollows,Conta e inteligência,Adaptar,pending_native,health --feature followers (proposto),Fonte legada incluída; não implementada como operação nativa equivalente.
+test_insights_connection,Conta e inteligência,Adaptar,pending_native,health --feature insights (proposto),Fonte legada incluída; não implementada como operação nativa equivalente.
+get_page_access_token,Direct,Adaptar,pending_native,health --feature messaging (sem retornar token),Fonte legada incluída; não implementada como operação nativa equivalente.
+get_conversations,Direct,Adaptar,pending_native,dm.conversations,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_conversation_messages,Direct,Adaptar,pending_native,dm.messages,Fonte legada incluída; não implementada como operação nativa equivalente.
+get_conversation_participants,Direct,Adaptar,pending_native,dm.participants,Fonte legada incluída; não implementada como operação nativa equivalente.
+find_conversation_by_user,Direct,Adaptar,pending_native,dm.find,Fonte legada incluída; não implementada como operação nativa equivalente.
+send_dm,Direct,Adaptar,pending_native,dm.send-text,Fonte legada incluída; não implementada como operação nativa equivalente.
+send_dm_image,Direct,Adaptar,pending_native,dm.send-image,Fonte legada incluída; não implementada como operação nativa equivalente.
+send_dm_template,Direct,Adaptar,pending_native,dm.send-card,Fonte legada incluída; não implementada como operação nativa equivalente.
+send_dm_quick_replies,Direct,Adaptar,pending_native,dm.send-options,Fonte legada incluída; não implementada como operação nativa equivalente.
+send_private_reply,Direct,Bloquear,campaign_only,dm.private-reply (condicional),campaign.run: somente comentário elegível da campanha Prisma. Não equivale à ferramenta genérica.
+get_ice_breakers,Direct,Adaptar,pending_native,dm.ice-breakers,Fonte legada incluída; não implementada como operação nativa equivalente.
+set_ice_breakers,Direct,Adaptar,pending_native,dm.ice-breakers-set,Fonte legada incluída; não implementada como operação nativa equivalente.

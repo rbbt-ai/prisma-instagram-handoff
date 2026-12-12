@@ -1,0 +1,333 @@
+{
+  "schema": "ravi.app/v1",
+  "versioning": {
+    "compatibility": "semver",
+    "migrations": []
+  },
+  "id": "ads-xone",
+  "name": "X-One Ads",
+  "version": "0.1.0",
+  "description": "Consulta anúncios da conta X-One autorizada pelo broker Ravi.",
+  "interfaces": {
+    "cli": {
+      "command": "bun ./cli.ts",
+      "json": true,
+      "health": "bun ./cli.ts health --local --json"
+    }
+  },
+  "context": {
+    "allow": [
+      "read:context:whoami",
+      "read:context:check",
+      "read:credentials.connections:show",
+      "read:meta.ads-xone:read",
+      "use:credential:meta-ads:xone",
+      "execute:meta-ads:read"
+    ]
+  },
+  "operations": {
+    "ads-xone.help": {
+      "interface": "builtin",
+      "handler": "apps.help",
+      "mutating": false
+    },
+    "ads-xone.show": {
+      "interface": "builtin",
+      "handler": "apps.manifest.show",
+      "mutating": false
+    },
+    "ads-xone.check": {
+      "interface": "builtin",
+      "handler": "apps.manifest.check",
+      "mutating": false
+    },
+    "ads-xone.health": {
+      "interface": "cli",
+      "command": "bun ./cli.ts health {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/health.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Diagnóstico local ou identidade real com --remote.",
+      "help": {
+        "usage": "ravi ads-xone health [options] --json",
+        "summary": "Diagnóstico local ou identidade real com --remote.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          },
+          {
+            "flag": "--local",
+            "description": "Padrão: sem segredo/rede."
+          },
+          {
+            "flag": "--remote",
+            "description": "Consulta identidade real na Meta."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone health --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    },
+    "ads-xone.account": {
+      "interface": "cli",
+      "command": "bun ./cli.ts account {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/account.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Identidade, moeda, timezone e status da conta fixa.",
+      "help": {
+        "usage": "ravi ads-xone account [options] --json",
+        "summary": "Identidade, moeda, timezone e status da conta fixa.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone account --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    },
+    "ads-xone.campaigns": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaigns {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/campaigns.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Uma página de campanhas da conta fixa.",
+      "help": {
+        "usage": "ravi ads-xone campaigns [options] --json",
+        "summary": "Uma página de campanhas da conta fixa.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "1–50, padrão25."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor retornado, mesma consulta."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone campaigns --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    },
+    "ads-xone.adsets": {
+      "interface": "cli",
+      "command": "bun ./cli.ts adsets {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/adsets.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Uma página de conjuntos da conta fixa.",
+      "help": {
+        "usage": "ravi ads-xone adsets [options] --json",
+        "summary": "Uma página de conjuntos da conta fixa.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "1–50, padrão25."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor retornado, mesma consulta."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone adsets --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    },
+    "ads-xone.ads": {
+      "interface": "cli",
+      "command": "bun ./cli.ts ads {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/ads.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Uma página de anúncios da conta fixa.",
+      "help": {
+        "usage": "ravi ads-xone ads [options] --json",
+        "summary": "Uma página de anúncios da conta fixa.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "1–50, padrão25."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor retornado, mesma consulta."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone ads --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    },
+    "ads-xone.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts insights {args} --json",
+      "mutating": false,
+      "permission": "ads-xone:read",
+      "inputSchema": "schemas/insights.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Resultados por nível em janela explícita.",
+      "help": {
+        "usage": "ravi ads-xone insights [options] --json",
+        "summary": "Resultados por nível em janela explícita.",
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope estruturado; erros sanitizados."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "1–50, padrão25."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor retornado, mesma consulta."
+          },
+          {
+            "flag": "--since",
+            "value": "value",
+            "description": "Datas inclusivas YYYY-MM-DD e nível account|campaign|adset|ad."
+          },
+          {
+            "flag": "--until",
+            "value": "value",
+            "description": "Datas inclusivas YYYY-MM-DD e nível account|campaign|adset|ad."
+          },
+          {
+            "flag": "--level",
+            "value": "value",
+            "description": "Datas inclusivas YYYY-MM-DD e nível account|campaign|adset|ad."
+          }
+        ],
+        "examples": [
+          "ravi ads-xone insights --help",
+          "ravi ads-xone health --local --json"
+        ],
+        "sections": [
+          {
+            "title": "LIMITES",
+            "body": "Conta act_648200324708229; GET somente. Insights 1–31 dias/últimos90; até2 GET. Valores ausentes=null; decimais strings."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_*: operador revisa conexão; sem tokens no chat. BROKER_ADAPTER_UNAVAILABLE: combinar ativação."
+          }
+        ]
+      }
+    }
+  },
+  "permissions": {
+    "required": [
+      "ads-xone:read"
+    ],
+    "optional": [],
+    "mutating": []
+  },
+  "skills": [
+    "ads-xone"
+  ],
+  "health": {
+    "checks": [
+      {
+        "type": "cli",
+        "command": "bun ./cli.ts health --local --json"
+      }
+    ]
+  },
+  "storage": {
+    "sqlite": [],
+    "files": []
+  },
+  "artifacts": [],
+  "events": {
+    "emits": [],
+    "consumes": []
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rbbt.social/schemas/tenant.schema.json",
+  "title": "Tenant",
+  "description": "Tenant configuration for the rbbt.social multi-tenant Instagram analytics whitelabel.",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "display_name",
+    "ig_user_id",
+    "ig_username",
+    "fb_page_id",
+    "ad_account_id",
+    "locale",
+    "timezone",
+    "brand_colors",
+    "logo_path",
+    "voice_path",
+    "products_path",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable UUID for the tenant (primary key in Supabase).",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-safe identifier; matches the directory name under tenants/.",
+      "pattern": "^[a-z0-9_][a-z0-9_-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "ig_user_id": {
+      "type": "string",
+      "description": "Instagram Graph API user ID. Empty string allowed only for the _template placeholder."
+    },
+    "ig_username": {
+      "type": "string",
+      "description": "Instagram @handle without the leading @. Empty string allowed only for the _template placeholder."
+    },
+    "fb_page_id": {
+      "type": "string",
+      "description": "Linked Facebook Page ID. Empty string allowed only for the _template placeholder."
+    },
+    "ad_account_id": {
+      "type": "string",
+      "description": "Meta Ads account ID. May or may not include the act_ prefix depending on the caller."
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP-47 locale tag used for UI + report copy (e.g. pt-BR, en-US)."
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g. America/Sao_Paulo)."
+    },
+    "brand_colors": {
+      "type": "object",
+      "required": ["primary", "accent", "bg", "positive", "negative"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "positive": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "negative": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" }
+      }
+    },
+    "logo_path": { "type": "string", "minLength": 1 },
+    "voice_path": { "type": "string", "minLength": 1 },
+    "products_path": { "type": "string", "minLength": 1 },
+    "features": {
+      "type": "object",
+      "required": [
+        "sentiment_analysis",
+        "purchase_intent",
+        "pdf_reports",
+        "chat_agent",
+        "ai_replies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sentiment_analysis": { "type": "boolean" },
+        "purchase_intent": { "type": "boolean" },
+        "pdf_reports": { "type": "boolean" },
+        "chat_agent": { "type": "boolean" },
+        "ai_replies": { "type": "boolean" }
+      }
+    }
+  }
+}

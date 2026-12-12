@@ -1,0 +1,101 @@
+[
+  {
+    "path": "app",
+    "id": "instagram-prisma",
+    "version": "0.3.1",
+    "operations": [
+      "instagram-prisma.health",
+      "instagram-prisma.profile",
+      "instagram-prisma.feed",
+      "instagram-prisma.campaign.status",
+      "instagram-prisma.campaign.pause",
+      "instagram-prisma.campaign.publish",
+      "instagram-prisma.campaign.run",
+      "instagram-prisma.campaign.recover-reply",
+      "instagram-prisma.campaign.resume"
+    ],
+    "utilityOperations": [
+      "instagram-prisma.help",
+      "instagram-prisma.show",
+      "instagram-prisma.check"
+    ],
+    "vpsValidated": false
+  },
+  {
+    "path": "apps/instagram-thiago-v2",
+    "id": "instagram-thiago-v2",
+    "version": "0.7.1",
+    "operations": [
+      "instagram-thiago-v2.health",
+      "instagram-thiago-v2.profile",
+      "instagram-thiago-v2.feed",
+      "instagram-thiago-v2.post.last",
+      "instagram-thiago-v2.post.comments",
+      "instagram-thiago-v2.post.insights",
+      "instagram-thiago-v2.overview",
+      "instagram-thiago-v2.media.search",
+      "instagram-thiago-v2.analytics.top",
+      "instagram-thiago-v2.analytics.formats",
+      "instagram-thiago-v2.history.capture",
+      "instagram-thiago-v2.history.list",
+      "instagram-thiago-v2.history.compare",
+      "instagram-thiago-v2.stories.list",
+      "instagram-thiago-v2.stories.insights",
+      "instagram-thiago-v2.account.insights",
+      "instagram-thiago-v2.audience.followers",
+      "instagram-thiago-v2.media.details",
+      "instagram-thiago-v2.media.children",
+      "instagram-thiago-v2.audience.insights",
+      "instagram-thiago-v2.media.recent",
+      "instagram-thiago-v2.analytics.recent",
+      "instagram-thiago-v2.analytics.hashtags",
+      "instagram-thiago-v2.analytics.engagement",
+      "instagram-thiago-v2.analytics.overview"
+    ],
+    "utilityOperations": [
+      "instagram-thiago-v2.help",
+      "instagram-thiago-v2.show",
+      "instagram-thiago-v2.check"
+    ],
+    "vpsValidated": false
+  },
+  {
+    "path": "apps/instagram-rbbt",
+    "id": "instagram-rbbt",
+    "version": "0.1.0",
+    "operations": [
+      "instagram-rbbt.health",
+      "instagram-rbbt.profile",
+      "instagram-rbbt.feed",
+      "instagram-rbbt.post.last",
+      "instagram-rbbt.post.comments",
+      "instagram-rbbt.post.insights",
+      "instagram-rbbt.overview"
+    ],
+    "utilityOperations": [
+      "instagram-rbbt.help",
+      "instagram-rbbt.show",
+      "instagram-rbbt.check"
+    ],
+    "vpsValidated": false
+  },
+  {
+    "path": "apps/ads-xone",
+    "id": "ads-xone",
+    "version": "0.1.0",
+    "operations": [
+      "ads-xone.health",
+      "ads-xone.account",
+      "ads-xone.campaigns",
+      "ads-xone.adsets",
+      "ads-xone.ads",
+      "ads-xone.insights"
+    ],
+    "utilityOperations": [
+      "ads-xone.help",
+      "ads-xone.show",
+      "ads-xone.check"
+    ],
+    "vpsValidated": false
+  }
+]

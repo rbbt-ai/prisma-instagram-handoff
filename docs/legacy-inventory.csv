@@ -1,0 +1,80 @@
+﻿name,title,group,effect,phase,status,line
+get_instagram_account_info,Perfil e informações da conta,Conta e inteligência,Leitura,03,Adaptar,373
+test_connection,Diagnóstico de conexão,Conta e inteligência,Leitura,03,Adaptar,472
+get_media_list,Lista de publicações,Conta e inteligência,Leitura,03,Adaptar,504
+get_media_details,Detalhes de uma publicação,Conta e inteligência,Leitura,03,Adaptar,545
+get_media_children,Itens de um carrossel,Conta e inteligência,Leitura,03,Adaptar,581
+search_media_by_hashtag,Busca por hashtag,Conta e inteligência,Leitura,03,Adaptar,654
+search_media_by_caption,Busca por legenda,Conta e inteligência,Leitura,03,Adaptar,696
+get_recent_media,Publicações recentes,Conta e inteligência,Leitura,03,Adaptar,738
+get_account_insights,Métricas da conta,Conta e inteligência,Leitura,03,Adaptar,790
+get_media_insights,Métricas de uma publicação,Conta e inteligência,Leitura,03,Adaptar,957
+get_audience_insights,Dados da audiência,Conta e inteligência,Leitura,03,Adaptar,1147
+get_top_posts,Ranking de publicações,Conta e inteligência,Leitura,03,Adaptar,1238
+get_hashtag_insights,Desempenho por hashtag,Conta e inteligência,Leitura,03,Adaptar,1314
+get_stories,Stories disponíveis,Conta e inteligência,Leitura,03,Adaptar,1400
+get_stories_insights,Métricas de Stories,Conta e inteligência,Leitura,03,Adaptar,1426
+get_media_comments,Comentários de uma publicação,Comentários,Leitura,05,Adaptar,1513
+reply_to_comment,Responder comentário,Comentários,Escrita,05,Adaptar,1549
+delete_comment,Excluir comentário,Comentários,Escrita,05,Adaptar,1584
+hide_comment,Ocultar comentário,Comentários,Escrita,05,Adaptar,1609
+unhide_comment,Reexibir comentário,Comentários,Escrita,05,Adaptar,1642
+get_recent_comments,Comentários recentes,Comentários,Leitura,05,Adaptar,1675
+search_comments,Busca em comentários,Comentários,Leitura,05,Adaptar,1728
+get_comment_moderations,Situação da moderação,Comentários,Leitura,05,Descartar,1770
+bulk_moderate_comments,Moderação em lote,Comentários,Escrita,05,Adaptar,1806
+get_comment_analytics,Análise de comentários,Comentários,Leitura,05,Adaptar,1866
+get_ad_accounts,Contas de anúncios,Anúncios e conversões,Leitura,04,Adaptar,1922
+get_campaigns,Campanhas,Anúncios e conversões,Leitura,04,Adaptar,1959
+get_ad_sets,Conjuntos de anúncios,Anúncios e conversões,Leitura,04,Adaptar,1995
+get_active_ad_sets_with_insights,Conjuntos ativos e métricas,Anúncios e conversões,Leitura,04,Adaptar,2028
+get_ads,Anúncios,Anúncios e conversões,Leitura,04,Adaptar,2143
+get_campaign_insights,Métricas de campanhas,Anúncios e conversões,Leitura,04,Adaptar,2176
+get_ad_insights,Métricas de anúncios,Anúncios e conversões,Leitura,04,Adaptar,2209
+create_campaign,Criar campanha,Anúncios e conversões,Escrita,06,Adaptar,2242
+update_campaign_status,Alterar status de campanha,Anúncios e conversões,Escrita,06,Adaptar,2283
+update_campaign_budget,Alterar orçamento,Anúncios e conversões,Escrita,06,Adaptar,2318
+get_ad_account_insights,Métricas da conta de anúncios,Anúncios e conversões,Leitura,04,Adaptar,2364
+get_top_performing_ads,Ranking de anúncios,Anúncios e conversões,Leitura,04,Adaptar,2401
+get_ad_delivery_insights,Entrega de anúncios,Anúncios e conversões,Leitura,04,Bloquear,2473
+get_pixels,Pixels,Anúncios e conversões,Leitura,04,Adaptar,2507
+create_pixel,Criar pixel,Anúncios e conversões,Escrita,06,Adaptar,2538
+get_pixel_events,Eventos do pixel,Anúncios e conversões,Leitura,04,Bloquear,2574
+get_pixel_stats,Estatísticas do pixel,Anúncios e conversões,Leitura,04,Adaptar,2607
+create_custom_audience_from_pixel,Criar público a partir do pixel,Anúncios e conversões,Escrita,06,Bloquear,2642
+get_pixel_domains,Domínios do pixel,Anúncios e conversões,Leitura,04,Bloquear,2684
+get_conversion_analytics,Análise de conversões,Anúncios e conversões,Leitura,04,Bloquear,2712
+validate_pixel_setup,Verificar instalação do pixel,Anúncios e conversões,Leitura,04,Bloquear,2748
+get_pixel_conversions_summary,Resumo de conversões,Anúncios e conversões,Leitura,04,Bloquear,2778
+get_pixel_audience_insights,Audiência do pixel,Anúncios e conversões,Leitura,04,Bloquear,2843
+upload_media,Preparar imagem para publicação,Publicação,Escrita,06,Adaptar,2876
+upload_video,Preparar vídeo para publicação,Publicação,Escrita,06,Adaptar,2911
+create_carousel,Preparar carrossel,Publicação,Escrita,06,Adaptar,2951
+publish_media,Publicar conteúdo,Publicação,Escrita,06,Adaptar,3017
+schedule_post,Agendamento declarado no legado,Publicação,Escrita,06,Adaptar,3050
+create_story,Criar Story,Publicação,Escrita,06,Adaptar,3095
+get_oembed,Dados para incorporação de post,Publicação,Leitura,06,Bloquear,3143
+delete_media,Exclusão declarada no legado,Publicação,Escrita,06,Bloquear,3178
+update_media_caption,Edição de legenda declarada no legado,Publicação,Escrita,06,Bloquear,3203
+get_content_publishing_limit,Limites de publicação,Publicação,Leitura,06,Adaptar,3238
+get_publishing_insights,Análise da atividade de publicação,Publicação,Leitura,06,Adaptar,3261
+create_reels,Criar Reel,Publicação,Escrita,06,Adaptar,3321
+analyze_recent_posts_with_insights,Análise das publicações recentes,Conta e inteligência,Leitura,03,Adaptar,3365
+get_follower_insights,Dados de seguidores,Conta e inteligência,Leitura,03,Adaptar,3477
+get_engagement_insights,Métricas de engajamento,Conta e inteligência,Leitura,03,Adaptar,3553
+get_comprehensive_user_insights,Visão consolidada da conta,Conta e inteligência,Leitura,03,Adaptar,3629
+get_post_insights_by_type,Métricas por formato,Conta e inteligência,Leitura,03,Adaptar,3728
+test_follows_unfollows,Verificar métricas de seguidores,Conta e inteligência,Leitura,03,Adaptar,3821
+test_insights_connection,Diagnóstico de insights,Conta e inteligência,Leitura,03,Adaptar,3871
+get_page_access_token,Verificar disponibilidade do token da página,Direct,Leitura,05,Adaptar,3905
+get_conversations,Conversas de Direct,Direct,Leitura,05,Adaptar,3929
+get_conversation_messages,Mensagens de uma conversa,Direct,Leitura,05,Adaptar,3977
+get_conversation_participants,Participantes de uma conversa,Direct,Leitura,05,Adaptar,4015
+find_conversation_by_user,Localizar conversa por usuário,Direct,Leitura,05,Adaptar,4047
+send_dm,Enviar texto no Direct,Direct,Escrita,05,Adaptar,4084
+send_dm_image,Enviar imagem no Direct,Direct,Escrita,05,Adaptar,4129
+send_dm_template,Enviar cartão no Direct,Direct,Escrita,05,Adaptar,4174
+send_dm_quick_replies,Enviar opções de resposta,Direct,Escrita,05,Adaptar,4236
+send_private_reply,Responder comentário por Direct,Direct,Escrita,05,Bloquear,4292
+get_ice_breakers,Perguntas iniciais do Direct,Direct,Leitura,05,Adaptar,4331
+set_ice_breakers,Configurar perguntas iniciais,Direct,Escrita,05,Adaptar,4361

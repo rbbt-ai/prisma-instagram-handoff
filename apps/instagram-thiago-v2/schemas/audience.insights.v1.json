@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "audience": {
+      "enum": [
+        "followers",
+        "engaged"
+      ],
+      "default": "followers"
+    },
+    "breakdown": {
+      "enum": [
+        "country",
+        "city",
+        "age",
+        "gender"
+      ],
+      "default": "country"
+    },
+    "timeframe": {
+      "enum": [
+        "this_month",
+        "this_week"
+      ],
+      "default": "this_month"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

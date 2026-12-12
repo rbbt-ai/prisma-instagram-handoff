@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "success",
+    "operation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ads-xone.result/v1"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": "object"
+    }
+  }
+}

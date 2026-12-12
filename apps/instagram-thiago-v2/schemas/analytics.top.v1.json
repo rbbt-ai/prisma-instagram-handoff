@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "after": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_=+/-]{1,2048}$"
+    },
+    "metric": {
+      "enum": [
+        "likes",
+        "comments",
+        "likes_comments",
+        "views",
+        "reach",
+        "total_interactions"
+      ],
+      "default": "likes_comments"
+    },
+    "since": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "until": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "since"
+            ]
+          },
+          {
+            "required": [
+              "until"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "since",
+          "until"
+        ],
+        "properties": {
+          "limit": {
+            "maximum": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric"
+        ],
+        "properties": {
+          "metric": {
+            "enum": [
+              "views",
+              "reach",
+              "total_interactions"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "since",
+          "until"
+        ]
+      }
+    }
+  ]
+}

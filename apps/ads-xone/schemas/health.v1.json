@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "local": {
+      "type": "boolean"
+    },
+    "remote": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

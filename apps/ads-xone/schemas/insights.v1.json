@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 25
+    },
+    "after": {
+      "type": "string",
+      "maxLength": 4100
+    },
+    "since": {
+      "type": "string",
+      "format": "date"
+    },
+    "until": {
+      "type": "string",
+      "format": "date"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "account",
+        "campaign",
+        "adset",
+        "ad"
+      ],
+      "default": "account"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "since",
+    "until"
+  ]
+}

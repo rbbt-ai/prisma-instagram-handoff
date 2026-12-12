@@ -1,0 +1,1491 @@
+{
+  "schema": "ravi.app/v1",
+  "id": "instagram-thiago-v2",
+  "name": "Instagram · Thiago V2",
+  "version": "0.7.1",
+  "description": "Leituras, demografia e análises delimitadas de @thiago_freire; candidato local com ativação e prova real pendentes.",
+  "interfaces": {
+    "cli": {
+      "command": "bun ./cli.ts",
+      "json": true,
+      "health": "bun ./cli.ts health --json"
+    }
+  },
+  "context": {
+    "allow": [
+      "read:context:whoami",
+      "read:context:check",
+      "read:credentials.connections:show",
+      "read:instagram.thiago-v2:read",
+      "use:credential:instagram:thiago-v2",
+      "execute:instagram:read",
+      "mutate:instagram-thiago-v2:history"
+    ]
+  },
+  "operations": {
+    "instagram-thiago-v2.help": {
+      "interface": "builtin",
+      "handler": "apps.help",
+      "mutating": false
+    },
+    "instagram-thiago-v2.show": {
+      "interface": "builtin",
+      "handler": "apps.manifest.show",
+      "mutating": false
+    },
+    "instagram-thiago-v2.check": {
+      "interface": "builtin",
+      "handler": "apps.manifest.check",
+      "mutating": false
+    },
+    "instagram-thiago-v2.health": {
+      "interface": "cli",
+      "command": "bun ./cli.ts health {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura health na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 health --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 health --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.profile": {
+      "interface": "cli",
+      "command": "bun ./cli.ts profile {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura profile na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 profile --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 profile --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.feed": {
+      "interface": "cli",
+      "command": "bun ./cli.ts feed {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura feed na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 feed --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 feed --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.post.last": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post last {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.last na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 post last --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 post last --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.post.comments": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post comments {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.comments na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 post comments 18438382033187041 --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 post comments 18438382033187041 --json"
+        ]
+      },
+      "safety": {
+        "risk": "medium",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.post.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts post insights {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura post.insights na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 post insights 18438382033187041 --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 post insights 18438382033187041 --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.overview": {
+      "interface": "cli",
+      "command": "bun ./cli.ts overview {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura overview na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 overview --json",
+        "summary": "Leitura de @thiago_freire com origem e limites.",
+        "examples": [
+          "ravi instagram-thiago-v2 overview --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.media.search": {
+      "interface": "cli",
+      "command": "bun ./cli.ts media search {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/media.search.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Busca literal em legendas ou hashtags próprias",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 media search café --mode caption --limit 20 --json",
+        "summary": "Busca literal em legendas ou hashtags próprias",
+        "arguments": [
+          {
+            "name": "query",
+            "required": true,
+            "description": "Busca literal de 1 a 200 caracteres."
+          }
+        ],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Tamanho da página/amostra: 1 a 50.",
+            "default": 20
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de feed. Padrão: primeira página."
+          },
+          {
+            "flag": "--mode",
+            "value": "caption|hashtag",
+            "default": "caption",
+            "description": "Busca em legendas ou hashtag inteira."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 media search café --mode caption --limit 20 --json",
+          "ravi instagram-thiago-v2 media search --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Busca literal em legendas ou hashtags próprias"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.top": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics top {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.top.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Análise de uma página: contadores sem datas ou insights com intervalo de publicação.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics top --metric likes_comments --limit 20 --json",
+        "summary": "Análise de uma página: contadores sem datas ou insights com intervalo de publicação.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Sem datas 1–50/padrão20; com since/until 1–4/padrão3."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de feed. Padrão: primeira página."
+          },
+          {
+            "flag": "--metric",
+            "value": "likes|comments|likes_comments|views|reach|total_interactions",
+            "default": "likes_comments",
+            "description": "Insights adicionais exigem since/until; ausente ao fim."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "YYYY-MM-DD UTC; since/until juntos ativam modo insights, janela até 30 dias."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "YYYY-MM-DD UTC; since/until juntos ativam modo insights, janela até 30 dias."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics top --metric likes_comments --limit 20 --json",
+          "ravi instagram-thiago-v2 analytics top --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Ranking de uma página por curtidas/comentários"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          },
+          {
+            "title": "MODO INSIGHTS",
+            "body": "Até quatro posts examinados. Janela de publicação e métricas lifetime separadas; grupos pequenos, cobertura parcial, sem causalidade. Alcance somado por posts não é audiência única. docs/reporting-20261126.md."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.formats": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics formats {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.formats.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Análise de uma página: contadores sem datas ou insights com intervalo de publicação.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics formats --limit 20 --json",
+        "summary": "Análise de uma página: contadores sem datas ou insights com intervalo de publicação.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Sem datas 1–50/padrão20; com since/until 1–4/padrão3."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de feed. Padrão: primeira página."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "YYYY-MM-DD UTC; since/until juntos ativam modo insights, janela até 30 dias."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "YYYY-MM-DD UTC; since/until juntos ativam modo insights, janela até 30 dias."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics formats --limit 20 --json",
+          "ravi instagram-thiago-v2 analytics formats --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Resumo de contadores por formato na amostra"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          },
+          {
+            "title": "MODO INSIGHTS",
+            "body": "Até quatro posts examinados. Janela de publicação e métricas lifetime separadas; grupos pequenos, cobertura parcial, sem causalidade. Alcance somado por posts não é audiência única. docs/reporting-20261126.md."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.history.capture": {
+      "interface": "cli",
+      "command": "bun ./cli.ts history capture {args} --json",
+      "mutating": true,
+      "permission": "mutate:instagram-thiago-v2:history",
+      "inputSchema": "schemas/history.capture.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Grava snapshot local idempotente de contadores",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 history capture --key coleta-20261029 --limit 20 --execute --json",
+        "summary": "Grava snapshot local idempotente de contadores",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Tamanho da página/amostra: 1 a 50.",
+            "default": 20
+          },
+          {
+            "flag": "--key",
+            "value": "key",
+            "required": true,
+            "description": "Chave de idempotência. Repetição não coleta nem duplica; outra amostra com mesma chave falha."
+          },
+          {
+            "flag": "--execute",
+            "description": "Confirma a gravação local no App Router; sem a flag há somente dry-run.",
+            "default": false
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 history capture --key coleta-20261029 --limit 20 --execute --json",
+          "ravi instagram-thiago-v2 history capture --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Grava snapshot local idempotente de contadores"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.history.list": {
+      "interface": "cli",
+      "command": "bun ./cli.ts history list {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/history.list.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Lista snapshots locais paginados",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 history list --limit 20 --offset 0 --json",
+        "summary": "Lista snapshots locais paginados",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Tamanho da página/amostra: 1 a 50.",
+            "default": 20
+          },
+          {
+            "flag": "--offset",
+            "value": "integer",
+            "default": 0,
+            "description": "Posição inicial: 0 a 1000000."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 history list --limit 20 --offset 0 --json",
+          "ravi instagram-thiago-v2 history list --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Lista snapshots locais paginados"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.history.compare": {
+      "interface": "cli",
+      "command": "bun ./cli.ts history compare {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/history.compare.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Compara os contadores de dois snapshots",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 history compare snapshot_0123456789abcdef01234567 snapshot_123456789abcdef012345678 --json",
+        "summary": "Compara os contadores de dois snapshots",
+        "arguments": [
+          {
+            "name": "from",
+            "required": true,
+            "description": "ID retornado por history list."
+          },
+          {
+            "name": "to",
+            "required": true,
+            "description": "ID retornado por history list."
+          }
+        ],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON; padrão no alias."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 history compare snapshot_0123456789abcdef01234567 snapshot_123456789abcdef012345678 --json",
+          "ravi instagram-thiago-v2 history compare --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Compara os contadores de dois snapshots"
+          },
+          {
+            "title": "LIMITES",
+            "body": "Amostra de uma página; não representa toda a conta. Contadores acumulados não são taxa de engajamento. Ausências permanecem null. Histórico começa na primeira coleta."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "AUTH_UNAVAILABLE: conferir leitura da credencial no broker. IDEMPOTENCY_CONFLICT: repetir a mesma entrada ou usar outra chave. SNAPSHOT_NOT_FOUND: consultar history list."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/expansion-20261029.md; src/organic.ts; src/history.ts."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.stories.list": {
+      "interface": "cli",
+      "command": "bun ./cli.ts stories list {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/stories.list.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Lista uma página de Stories próprios disponíveis agora",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 stories list --limit 25 --json",
+        "summary": "Lista uma página de Stories próprios disponíveis agora",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON com origem e disponibilidade."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "description": "Itens por página: 1 a 50.",
+            "default": 25
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da resposta anterior; ausente por padrão."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 stories list --limit 25 --json",
+          "ravi instagram-thiago-v2 stories list --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Lista uma página de Stories próprios disponíveis agora"
+          },
+          {
+            "title": "NÃO USE",
+            "body": "Publicação, outras contas, arquivo histórico ou espectadores individuais."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Disponibilidade no momento da coleta; página limitada e links temporários. Métricas ausentes=null. Navegação é o total da origem, sem decomposição."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "STORY_UNAVAILABLE: listar Stories atuais. AUTH_UNAVAILABLE: verificar Keychain localmente. BROKER_OPERATION_UNAVAILABLE: ativar expansão do broker."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/stories-20261029.md; SDK oficial Meta 22.0.5."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.stories.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts stories insights {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/stories.insights.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Consulta oito métricas de um Story próprio",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 stories insights 18000000000000001 --json",
+        "summary": "Consulta oito métricas de um Story próprio",
+        "arguments": [
+          {
+            "name": "story-id",
+            "required": true,
+            "description": "ID numérico de Story próprio; obtido com stories list."
+          }
+        ],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope JSON com origem e disponibilidade."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 stories insights 18000000000000001 --json",
+          "ravi instagram-thiago-v2 stories insights --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Consulta oito métricas de um Story próprio"
+          },
+          {
+            "title": "NÃO USE",
+            "body": "Publicação, outras contas, arquivo histórico ou espectadores individuais."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Disponibilidade no momento da coleta; página limitada e links temporários. Métricas ausentes=null. Navegação é o total da origem, sem decomposição."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "STORY_UNAVAILABLE: listar Stories atuais. AUTH_UNAVAILABLE: verificar Keychain localmente. BROKER_OPERATION_UNAVAILABLE: ativar expansão do broker."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0 sucesso, 1 execução, 2 uso, 3 política."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/stories-20261029.md; SDK oficial Meta 22.0.5."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.account.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts account insights {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/account.insights.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Consulta nove totais da conta no intervalo UTC.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 account insights --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Consulta nove totais da conta no intervalo UTC.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório: YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório: YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 account insights --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 account insights --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Consulta nove totais da conta no intervalo UTC."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Janela UTC, totais da conta podem incluir anúncios. Estoque atual separado de fluxos; sem saldo inferido. Filhos sem insights/permalink. Ausências permanecem null; listas cobrem uma página."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: revisar datas/ID/limites. BROKER_OPERATION_UNAVAILABLE: versão do broker sem suporte; combinar ativação. AUTH_UNAVAILABLE: revisar acesso local sem contornar."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0/1/2/3. Fonte real só após homologação."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/organic-20261124.md; contrato oficial Meta consultado em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.audience.followers": {
+      "interface": "cli",
+      "command": "bun ./cli.ts audience followers {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/audience.followers.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Separa seguidores atuais e fluxos da janela.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 audience followers --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Separa seguidores atuais e fluxos da janela.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório: YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório: YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 audience followers --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 audience followers --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Separa seguidores atuais e fluxos da janela."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Janela UTC, totais da conta podem incluir anúncios. Estoque atual separado de fluxos; sem saldo inferido. Filhos sem insights/permalink. Ausências permanecem null; listas cobrem uma página."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: revisar datas/ID/limites. BROKER_OPERATION_UNAVAILABLE: versão do broker sem suporte; combinar ativação. AUTH_UNAVAILABLE: revisar acesso local sem contornar."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0/1/2/3. Fonte real só após homologação."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/organic-20261124.md; contrato oficial Meta consultado em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.media.details": {
+      "interface": "cli",
+      "command": "bun ./cli.ts media details {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/media.details.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Lê detalhes de publicação própria.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 media details 18438382033187041 --json",
+        "summary": "Lê detalhes de publicação própria.",
+        "arguments": [
+          {
+            "name": "post-id",
+            "required": true,
+            "description": "ID numérico de publicação própria."
+          }
+        ],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 media details 18438382033187041 --json",
+          "ravi instagram-thiago-v2 media details --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Lê detalhes de publicação própria."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Janela UTC, totais da conta podem incluir anúncios. Estoque atual separado de fluxos; sem saldo inferido. Filhos sem insights/permalink. Ausências permanecem null; listas cobrem uma página."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: revisar datas/ID/limites. BROKER_OPERATION_UNAVAILABLE: versão do broker sem suporte; combinar ativação. AUTH_UNAVAILABLE: revisar acesso local sem contornar."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0/1/2/3. Fonte real só após homologação."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/organic-20261124.md; contrato oficial Meta consultado em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.media.children": {
+      "interface": "cli",
+      "command": "bun ./cli.ts media children {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/media.children.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Lista filhos de carrossel próprio.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 media children 18438382033187041 --limit 25 --json",
+        "summary": "Lista filhos de carrossel próprio.",
+        "arguments": [
+          {
+            "name": "post-id",
+            "required": true,
+            "description": "ID numérico de publicação própria."
+          }
+        ],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "default": 25,
+            "description": "Itens por página: 1 a 50."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor opaco da página anterior."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 media children 18438382033187041 --limit 25 --json",
+          "ravi instagram-thiago-v2 media children --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Lista filhos de carrossel próprio."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Janela UTC, totais da conta podem incluir anúncios. Estoque atual separado de fluxos; sem saldo inferido. Filhos sem insights/permalink. Ausências permanecem null; listas cobrem uma página."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: revisar datas/ID/limites. BROKER_OPERATION_UNAVAILABLE: versão do broker sem suporte; combinar ativação. AUTH_UNAVAILABLE: revisar acesso local sem contornar."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data/provenance; exit 0/1/2/3. Fonte real só após homologação."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/organic-20261124.md; contrato oficial Meta consultado em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.audience.insights": {
+      "interface": "cli",
+      "command": "bun ./cli.ts audience insights {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/audience.insights.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Consulta uma dimensão demográfica agregada.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 audience insights --audience followers --breakdown country --timeframe this_month --json",
+        "summary": "Consulta uma dimensão demográfica agregada.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--audience",
+            "value": "followers|engaged",
+            "default": "followers",
+            "description": "Valor fechado do contrato demográfico."
+          },
+          {
+            "flag": "--breakdown",
+            "value": "country|city|age|gender",
+            "default": "country",
+            "description": "Valor fechado do contrato demográfico."
+          },
+          {
+            "flag": "--timeframe",
+            "value": "this_month|this_week",
+            "default": "this_month",
+            "description": "Valor fechado do contrato demográfico."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 audience insights --audience followers --breakdown country --timeframe this_month --json",
+          "ravi instagram-thiago-v2 audience insights --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Consulta uma dimensão demográfica agregada."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Demografia é subconjunto até 45 categorias, sem censos ou percentuais. Recent/hashtags filtram publicação; insights são acumulados por post. Amostra de análise até 4 posts, hashtag não é causa de desempenho. Engagement usa razões de totais, sem inventar denominadores."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/dimensões/limites; BROKER_OPERATION_UNAVAILABLE: combinar ativação; AUTH_*: revisar conexão sem contornar. Resultado parcial não homologa todas as métricas."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1, data/provenance; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/audience-20261124.md; referências oficiais Meta consultadas em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.media.recent": {
+      "interface": "cli",
+      "command": "bun ./cli.ts media recent {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/media.recent.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Filtra uma página própria por data de publicação.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 media recent --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Filtra uma página própria por data de publicação.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "default": 25,
+            "description": "Posts examinados por página: 1 a 50."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de origem; filtros podem retornar página vazia com próxima página."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 media recent --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 media recent --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Filtra uma página própria por data de publicação."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Demografia é subconjunto até 45 categorias, sem censos ou percentuais. Recent/hashtags filtram publicação; insights são acumulados por post. Amostra de análise até 4 posts, hashtag não é causa de desempenho. Engagement usa razões de totais, sem inventar denominadores."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/dimensões/limites; BROKER_OPERATION_UNAVAILABLE: combinar ativação; AUTH_*: revisar conexão sem contornar. Resultado parcial não homologa todas as métricas."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1, data/provenance; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/audience-20261124.md; referências oficiais Meta consultadas em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.recent": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics recent {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.recent.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Consulta três insights por post de uma amostra de até quatro.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics recent --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Consulta três insights por post de uma amostra de até quatro.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "default": 3,
+            "description": "Posts examinados por página: 1 a 4."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de origem; filtros podem retornar página vazia com próxima página."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics recent --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 analytics recent --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Consulta três insights por post de uma amostra de até quatro."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Demografia é subconjunto até 45 categorias, sem censos ou percentuais. Recent/hashtags filtram publicação; insights são acumulados por post. Amostra de análise até 4 posts, hashtag não é causa de desempenho. Engagement usa razões de totais, sem inventar denominadores."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/dimensões/limites; BROKER_OPERATION_UNAVAILABLE: combinar ativação; AUTH_*: revisar conexão sem contornar. Resultado parcial não homologa todas as métricas."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1, data/provenance; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/audience-20261124.md; referências oficiais Meta consultadas em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.hashtags": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics hashtags {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.hashtags.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Agrupa hashtags próprias e métricas da amostra.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics hashtags --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Agrupa hashtags próprias e métricas da amostra.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "default": 3,
+            "description": "Posts examinados por página: 1 a 4."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de origem; filtros podem retornar página vazia com próxima página."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics hashtags --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 analytics hashtags --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Agrupa hashtags próprias e métricas da amostra."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Demografia é subconjunto até 45 categorias, sem censos ou percentuais. Recent/hashtags filtram publicação; insights são acumulados por post. Amostra de análise até 4 posts, hashtag não é causa de desempenho. Engagement usa razões de totais, sem inventar denominadores."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/dimensões/limites; BROKER_OPERATION_UNAVAILABLE: combinar ativação; AUTH_*: revisar conexão sem contornar. Resultado parcial não homologa todas as métricas."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1, data/provenance; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/audience-20261124.md; referências oficiais Meta consultadas em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.engagement": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics engagement {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.engagement.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Totais e razões explícitas de engajamento da conta.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics engagement --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Totais e razões explícitas de engajamento da conta.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics engagement --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 analytics engagement --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Totais e razões explícitas de engajamento da conta."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Demografia é subconjunto até 45 categorias, sem censos ou percentuais. Recent/hashtags filtram publicação; insights são acumulados por post. Amostra de análise até 4 posts, hashtag não é causa de desempenho. Engagement usa razões de totais, sem inventar denominadores."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/dimensões/limites; BROKER_OPERATION_UNAVAILABLE: combinar ativação; AUTH_*: revisar conexão sem contornar. Resultado parcial não homologa todas as métricas."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1, data/provenance; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/audience-20261124.md; referências oficiais Meta consultadas em 24/11/2026."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-thiago-v2.analytics.overview": {
+      "interface": "cli",
+      "command": "bun ./cli.ts analytics overview {args} --json",
+      "mutating": false,
+      "permission": "instagram-thiago-v2:read",
+      "inputSchema": "schemas/analytics.overview.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Visão consolidada de conta, demografia e amostra de conteúdo, com períodos separados.",
+      "help": {
+        "usage": "ravi instagram-thiago-v2 analytics overview --since 2026-11-01 --until 2026-11-08 --json",
+        "summary": "Visão consolidada de conta, demografia e amostra de conteúdo, com períodos separados.",
+        "arguments": [],
+        "options": [
+          {
+            "flag": "--json",
+            "description": "Envelope result.v1 com origem e limites."
+          },
+          {
+            "flag": "--since",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--until",
+            "value": "date",
+            "description": "Obrigatório YYYY-MM-DD UTC; janela até 30 dias, início nos últimos 90 dias, fim até hoje."
+          },
+          {
+            "flag": "--limit",
+            "value": "integer",
+            "default": 3,
+            "description": "Posts examinados por página: 1 a 4."
+          },
+          {
+            "flag": "--after",
+            "value": "cursor",
+            "description": "Cursor da página de origem; filtros podem retornar página vazia com próxima página."
+          },
+          {
+            "flag": "--audience",
+            "value": "followers|engaged",
+            "default": "followers",
+            "description": "Valor fechado do contrato demográfico."
+          },
+          {
+            "flag": "--breakdown",
+            "value": "country|city|age|gender",
+            "default": "country",
+            "description": "Valor fechado do contrato demográfico."
+          },
+          {
+            "flag": "--timeframe",
+            "value": "this_month|this_week",
+            "default": "this_month",
+            "description": "Valor fechado do contrato demográfico."
+          }
+        ],
+        "examples": [
+          "ravi instagram-thiago-v2 analytics overview --since 2026-11-01 --until 2026-11-08 --json",
+          "ravi instagram-thiago-v2 analytics overview --help"
+        ],
+        "sections": [
+          {
+            "title": "USE",
+            "body": "Visão consolidada de conta, demografia e amostra de conteúdo, com períodos separados."
+          },
+          {
+            "title": "LIMITES",
+            "body": "Três consultas independentes em paralelo, até 60 GET somando orçamentos. Erro de qualquer componente impede sucesso. Período/timestamps por fonte; não é fotografia atômica. Cursor avança somente posts e atualiza todos os blocos. Até 4 posts, demografia até 45 categorias. Não somar/subtrair/dividir entre blocos."
+          },
+          {
+            "title": "ON ERROR",
+            "body": "INVALID_ARGUMENT: datas/limites/dimensão. AUTH_*: conexão. BROKER_OPERATION_UNAVAILABLE: combinar ativação; sem fallback."
+          },
+          {
+            "title": "OUTPUT",
+            "body": "result.v1 com data.account/audience/content, provenance.components; exit 0/1/2/3."
+          },
+          {
+            "title": "FONTES",
+            "body": "docs/reporting-20261126.md; src/reporting.ts."
+          }
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    }
+  },
+  "permissions": {
+    "required": [
+      "instagram-thiago-v2:read"
+    ],
+    "optional": [],
+    "mutating": [
+      "mutate:instagram-thiago-v2:history"
+    ]
+  },
+  "storage": {
+    "sqlite": [
+      {
+        "id": "history",
+        "kind": "ledger",
+        "path": "state/history.db",
+        "tables": [
+          "snapshots"
+        ],
+        "migrations": "Criação idempotente de snapshots v1; migrações futuras explícitas.",
+        "retention": "durable"
+      }
+    ],
+    "files": []
+  },
+  "artifacts": [],
+  "events": {
+    "emits": [],
+    "consumes": []
+  },
+  "skills": [
+    "instagram-thiago-v2"
+  ],
+  "health": {
+    "checks": [
+      {
+        "type": "cli",
+        "command": "bun ./cli.ts health --json"
+      }
+    ]
+  },
+  "versioning": {
+    "compatibility": "semver",
+    "migrations": []
+  }
+}

@@ -5,3 +5,6 @@
 node_modules/
 config.json
 halted.json
+__pycache__/
+*.pyc
+qa-bootstrap.json

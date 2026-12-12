@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Instagram Thiago V2 result",
+  "type": "object",
+  "required": [
+    "schema",
+    "success",
+    "app",
+    "op",
+    "account"
+  ],
+  "properties": {
+    "schema": {
+      "const": "instagram-thiago-v2/result.v1"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "app": {
+      "const": "instagram-thiago-v2"
+    },
+    "account": {
+      "const": "thiago_freire"
+    },
+    "op": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "suggestedAction"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "suggestedAction": {
+          "type": "string"
+        },
+        "providerCode": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "success": {
+          "const": true
+        }
+      },
+      "required": [
+        "data",
+        "provenance"
+      ]
+    },
+    {
+      "properties": {
+        "success": {
+          "const": false
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

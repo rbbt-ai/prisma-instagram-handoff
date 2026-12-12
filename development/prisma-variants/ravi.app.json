@@ -1,0 +1,249 @@
+{
+  "schema": "ravi.app/v1",
+  "id": "instagram-prisma",
+  "name": "Instagram · Prisma",
+  "version": "0.3.1",
+  "description": "Leituras e campanha Prisma: publicação única, comentário PRISMA, DM e confirmação pública; ativação real pendente.",
+  "interfaces": {
+    "cli": {
+      "command": "bun ./cli.ts",
+      "json": true,
+      "health": "bun ./cli.ts health --json"
+    }
+  },
+  "context": {
+    "allow": [
+      "read:context:whoami",
+      "read:context:check",
+      "read:credentials.connections:show",
+      "read:instagram.prisma:read",
+      "use:credential:instagram:prisma",
+      "execute:instagram:read",
+      "read:instagram.prisma:campaign.status",
+      "mutate:instagram.prisma:campaign.pause",
+      "mutate:instagram.prisma:campaign.publish",
+      "mutate:instagram.prisma:campaign.run",
+      "execute:instagram:campaign",
+      "mutate:instagram.prisma:campaign.recover-reply",
+      "mutate:instagram.prisma:campaign.resume"
+    ]
+  },
+  "operations": {
+    "instagram-prisma.help": {
+      "interface": "builtin",
+      "handler": "apps.help",
+      "mutating": false
+    },
+    "instagram-prisma.show": {
+      "interface": "builtin",
+      "handler": "apps.manifest.show",
+      "mutating": false
+    },
+    "instagram-prisma.check": {
+      "interface": "builtin",
+      "handler": "apps.manifest.check",
+      "mutating": false
+    },
+    "instagram-prisma.health": {
+      "interface": "cli",
+      "command": "bun ./cli.ts health {args} --json",
+      "mutating": false,
+      "permission": "instagram-prisma:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura health na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-prisma health --json",
+        "summary": "Leitura de @prisma.rbbt com origem e limites.",
+        "examples": [
+          "ravi instagram-prisma health --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.profile": {
+      "interface": "cli",
+      "command": "bun ./cli.ts profile {args} --json",
+      "mutating": false,
+      "permission": "instagram-prisma:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura profile na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-prisma profile --json",
+        "summary": "Leitura de @prisma.rbbt com origem e limites.",
+        "examples": [
+          "ravi instagram-prisma profile --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.feed": {
+      "interface": "cli",
+      "command": "bun ./cli.ts feed {args} --json",
+      "mutating": false,
+      "permission": "instagram-prisma:read",
+      "inputSchema": "schemas/invocation.v1.json",
+      "outputSchema": "schemas/result.v1.json",
+      "description": "Leitura feed na conta autorizada; consulte --help.",
+      "help": {
+        "usage": "ravi instagram-prisma feed --json",
+        "summary": "Leitura de @prisma.rbbt com origem e limites.",
+        "examples": [
+          "ravi instagram-prisma feed --json"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "liveExecution": true,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.status": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign status {args} --json",
+      "mutating": false,
+      "permission": "instagram-prisma:campaign:status",
+      "description": "Campanha aprovada Prisma: status. Consulte --help.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.pause": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign pause {args} --json",
+      "mutating": true,
+      "permission": "instagram-prisma:campaign:pause",
+      "description": "Campanha aprovada Prisma: pause. Consulte --help.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "low",
+        "liveExecution": false,
+        "confirmationRequired": false,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.publish": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign publish {args} --execute --json",
+      "mutating": true,
+      "permission": "instagram-prisma:campaign:publish",
+      "description": "Campanha aprovada Prisma: publish. Consulte --help.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "high",
+        "liveExecution": true,
+        "confirmationRequired": true,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.run": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign run {args} --execute --json",
+      "mutating": true,
+      "permission": "instagram-prisma:campaign:run",
+      "description": "Campanha aprovada Prisma: run. Consulte --help.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "high",
+        "liveExecution": true,
+        "confirmationRequired": true,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.recover-reply": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign recover-reply {args} --execute --json",
+      "mutating": true,
+      "permission": "instagram-prisma:campaign:recover-reply",
+      "description": "Conclui somente a resposta com recibo do operador; não reenvia DM e mantém pausado.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "high",
+        "liveExecution": true,
+        "confirmationRequired": true,
+        "destructive": false
+      }
+    },
+    "instagram-prisma.campaign.resume": {
+      "interface": "cli",
+      "command": "bun ./cli.ts campaign resume {args} --execute --json",
+      "mutating": true,
+      "permission": "instagram-prisma:campaign:resume",
+      "description": "Retoma localmente campanha publicada e conciliada, preservando cursor e histórico.",
+      "outputSchema": "schemas/campaign-result.v1.json",
+      "safety": {
+        "risk": "high",
+        "liveExecution": true,
+        "confirmationRequired": true,
+        "destructive": false
+      },
+      "help": {
+        "usage": "ravi instagram-prisma campaign resume --media-id <id> --execute --json",
+        "summary": "Retoma localmente campanha publicada e conciliada, preservando cursor e histórico.",
+        "examples": [
+          "ravi instagram-prisma campaign resume --media-id 18110491907253839 --execute --json"
+        ]
+      }
+    }
+  },
+  "permissions": {
+    "required": [
+      "instagram-prisma:read"
+    ],
+    "optional": [
+      "instagram-prisma:campaign:status",
+      "instagram-prisma:campaign:pause",
+      "instagram-prisma:campaign:publish",
+      "instagram-prisma:campaign:run",
+      "instagram-prisma:campaign:recover-reply",
+      "instagram-prisma:campaign:resume"
+    ],
+    "mutating": [
+      "instagram-prisma:campaign:pause",
+      "instagram-prisma:campaign:publish",
+      "instagram-prisma:campaign:run",
+      "instagram-prisma:campaign:recover-reply",
+      "instagram-prisma:campaign:resume"
+    ]
+  },
+  "storage": {
+    "sqlite": [],
+    "files": []
+  },
+  "artifacts": [],
+  "events": {
+    "emits": [],
+    "consumes": []
+  },
+  "skills": [
+    "instagram-prisma"
+  ],
+  "health": {
+    "checks": [
+      {
+        "type": "cli",
+        "command": "bun ./cli.ts health --json"
+      }
+    ]
+  },
+  "versioning": {
+    "compatibility": "semver",
+    "migrations": []
+  }
+}
